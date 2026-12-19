@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "li-sir-classroom",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/sitemap.xml", "/robots.txt"]
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "DEFAULT_TIMEZONE": "Asia/Hong_Kong",
+    "EMAIL_FROM_NAME": "Li Sir Classroom 李Sir教室"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "li-sir-classroom-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "li-sir-classroom-storage"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 1 * * *"]
+  }
+}
